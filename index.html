@@ -1,0 +1,1041 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Friendship Day Surprise 💖</title>
+
+<style>
+
+/* =========================
+   BASIC SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff9a9e,
+        #fad0c4,
+        #fbc2eb
+    );
+
+    overflow-x: hidden;
+
+    color: #444;
+}
+
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.container {
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+}
+
+
+.card {
+    width: 100%;
+
+    max-width: 600px;
+
+    text-align: center;
+
+    background:
+    rgba(255,255,255,0.93);
+
+    padding: 40px 25px;
+
+    border-radius: 30px;
+
+    box-shadow:
+    0 15px 40px
+    rgba(0,0,0,0.2);
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+h1 {
+    color: #e91e63;
+
+    font-size: 36px;
+
+    margin-bottom: 15px;
+}
+
+
+h2 {
+    color: #ff4081;
+
+    margin: 20px 0;
+}
+
+
+p {
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    margin: 10px 0;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+    border: none;
+
+    padding: 14px 28px;
+
+    margin: 15px 5px;
+
+    border-radius: 30px;
+
+    background:
+    #ff4081;
+
+    color: white;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    transition:
+    transform 0.3s,
+    background 0.3s;
+}
+
+
+button:hover {
+    transform:
+    scale(1.08);
+
+    background:
+    #e91e63;
+}
+
+
+/* =========================
+   GIFT BOX
+========================= */
+
+.gift-area {
+    height: 230px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+
+.gift {
+    position: relative;
+
+    width: 150px;
+
+    height: 120px;
+
+    cursor: pointer;
+
+    margin-top: 40px;
+}
+
+
+/* Gift Body */
+
+.gift-body {
+    position: absolute;
+
+    bottom: 0;
+
+    width: 150px;
+
+    height: 100px;
+
+    background:
+    #ff4081;
+
+    border-radius:
+    5px 5px 15px 15px;
+
+    box-shadow:
+    0 10px 20px
+    rgba(0,0,0,0.2);
+}
+
+
+/* Vertical Ribbon */
+
+.gift-body::before {
+    content: "";
+
+    position: absolute;
+
+    left: 62px;
+
+    width: 25px;
+
+    height: 100px;
+
+    background:
+    #ffd54f;
+}
+
+
+/* Gift Lid */
+
+.gift-lid {
+    position: absolute;
+
+    top: 0;
+
+    left: -10px;
+
+    width: 170px;
+
+    height: 35px;
+
+    background:
+    #e91e63;
+
+    border-radius: 8px;
+
+    z-index: 3;
+
+    transition:
+    transform 1.5s ease,
+    top 1.5s ease;
+}
+
+
+/* Horizontal Ribbon */
+
+.gift-lid::after {
+    content: "";
+
+    position: absolute;
+
+    left: 72px;
+
+    width: 25px;
+
+    height: 35px;
+
+    background:
+    #ffd54f;
+}
+
+
+/* Ribbon Bow */
+
+.bow {
+    position: absolute;
+
+    top: -30px;
+
+    left: 55px;
+
+    font-size: 50px;
+
+    z-index: 5;
+
+    transition:
+    transform 1.5s ease,
+    top 1.5s ease;
+}
+
+
+/* Gift Opening */
+
+.gift.open .gift-lid {
+    top: -80px;
+
+    transform:
+    rotate(-8deg);
+}
+
+
+.gift.open .bow {
+    top: -110px;
+
+    transform:
+    rotate(15deg);
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+#giftMessage,
+#messageSection,
+#memories,
+#surprise {
+    display: none;
+
+    animation:
+    fadeIn 1.2s ease;
+}
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+
+        transform:
+        translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+        translateY(0);
+    }
+
+}
+
+
+/* =========================
+   PHOTO MEMORIES
+========================= */
+
+.memory-container {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin: 25px 0;
+}
+
+
+.memory {
+    width: 140px;
+
+    height: 140px;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+
+    box-shadow:
+    0 5px 15px
+    rgba(0,0,0,0.2);
+
+    transition:
+    transform 0.3s;
+}
+
+
+.memory:hover {
+    transform:
+    scale(1.08)
+    rotate(3deg);
+}
+
+
+/* =========================
+   FINAL HEART
+========================= */
+
+.big-heart {
+    font-size: 90px;
+
+    animation:
+    heartbeat 1s infinite;
+}
+
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform:
+        scale(1);
+    }
+
+    50% {
+        transform:
+        scale(1.25);
+    }
+
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.heart {
+    position: fixed;
+
+    font-size: 25px;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+/* Bottom to Top */
+
+.heart-up {
+    bottom: -50px;
+
+    animation:
+    moveUp 7s linear forwards;
+}
+
+
+@keyframes moveUp {
+
+    0% {
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+        translateY(-110vh)
+        rotate(360deg);
+
+        opacity: 0;
+    }
+
+}
+
+
+/* Top to Bottom */
+
+.heart-down {
+    top: -50px;
+
+    animation:
+    moveDown 7s linear forwards;
+}
+
+
+@keyframes moveDown {
+
+    0% {
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+        translateY(110vh)
+        rotate(-360deg);
+
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:500px) {
+
+    h1 {
+        font-size: 28px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    .memory {
+        width: 110px;
+
+        height: 110px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+<div class="card">
+
+
+<!-- =====================
+     WELCOME
+===================== -->
+
+<div id="welcome">
+
+<h1>
+💖 Happy Friendship Day Amma... 💖
+</h1>
+
+
+<p>
+I have prepared a little
+surprise just for you to make you happy... 🤫✨
+</p>
+
+
+<div class="gift-area">
+
+<div class="gift"
+onclick="openGift()">
+
+<div class="bow">
+🎀
+</div>
+
+<div class="gift-lid">
+</div>
+
+<div class="gift-body">
+</div>
+
+</div>
+
+</div>
+
+
+<p>
+🎁 Click the gift and open it slowly
+to see what happening inside this...
+</p>
+
+
+</div>
+
+
+<!-- =====================
+     GIFT MESSAGE
+===================== -->
+
+<div id="giftMessage">
+
+<h1>
+🎉 Surprise! 🎉
+</h1>
+
+
+<p>
+You found the secret surprise that was made
+for you to see a happiness in your face maa! 💖
+</p>
+
+
+<p>
+But this is just the beginning and there is
+more surprises for you... 👀✨
+</p>
+
+
+<button
+onclick="showMessage()">
+
+💌 Maa Open My Message Thalli
+
+</button>
+
+
+</div>
+
+
+<!-- =====================
+     PERSONAL MESSAGE
+===================== -->
+
+<div id="messageSection">
+
+<h1>
+💖 A Special Message For You Bngrm 💖
+</h1>
+
+
+<p id="typingText">
+</p>
+
+
+<button
+onclick="showMemories()">
+
+📸 Our Memories
+
+</button>
+
+
+</div>
+
+
+<!-- =====================
+     MEMORIES
+===================== -->
+
+<div id="memories">
+
+<h1>
+📸 Our Beautiful Memories
+</h1>
+
+
+<p>
+Together we have a very less number of pictures but
+Every picture has a story...
+and every memory with you is very special to me Maaa. 💕
+</p>
+
+
+<div class="memory-container">
+
+
+<!-- Replace these with your own photos -->
+
+<img
+class="memory"
+src="friend1.jpg"
+alt="Memory 1">
+
+
+<img
+class="memory"
+src="friend2.jpg"
+alt="Memory 2">
+
+
+<img
+class="memory"
+src="friend3.jpg"
+alt="Memory 3">
+
+
+</div>
+
+
+<button
+onclick="showSurprise()">
+
+💖 One Last Surprise
+
+</button>
+
+
+</div>
+
+
+<!-- =====================
+     FINAL SURPRISE
+===================== -->
+
+<div id="surprise">
+
+<div class="big-heart">
+💖
+</div>
+
+
+<h1>
+One Last Thing...
+</h1>
+
+
+<p>
+No matter where life takes us,
+I hope our friendship always
+remains special. 🥰
+</p>
+
+
+<p>
+Thank you for all the laughs,
+the memories, the crazy moments,
+and for simply being YOU! 🫶
+</p>
+
+
+<h2>
+😘😘 Happy Friendship Day Bangaruthalli! 🥰💖💕
+</h2>
+
+
+<p>
+Here's to many more memories,
+laughs, and unforgettable moments! ✨
+</p>
+
+
+<h1>
+💖Amma 💖
+</h1>
+<p>
+💕I hope we want to be a Forever Friends and I never leave you in any situation even if you leave mee maa....Love you Bngrm 💖
+</p>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+
+/* =========================
+   CONTINUOUS HEARTS
+========================= */
+
+const heartSymbols = [
+
+    "💖",
+    "💕",
+    "🫂",
+    "💓",
+    "💞",
+    "😘"
+
+];
+
+
+function createFloatingHeart() {
+
+    const heart =
+    document.createElement("div");
+
+
+    heart.classList.add("heart");
+
+
+    heart.innerHTML =
+    heartSymbols[
+        Math.floor(
+            Math.random()
+            * heartSymbols.length
+        )
+    ];
+
+
+    heart.style.left =
+    Math.random() * 100 + "vw";
+
+
+    /* Random direction */
+
+    if(Math.random() > 0.5) {
+
+        heart.classList.add(
+            "heart-up"
+        );
+
+    }
+
+    else {
+
+        heart.classList.add(
+            "heart-down"
+        );
+
+    }
+
+
+    document.body.appendChild(
+        heart
+    );
+
+
+    setTimeout(() => {
+
+        heart.remove();
+
+    }, 8000);
+
+}
+
+
+/* Create hearts continuously */
+
+setInterval(
+
+    createFloatingHeart,
+
+    500
+
+);
+
+
+/* =========================
+   OPEN GIFT
+========================= */
+
+function openGift() {
+
+    const gift =
+    document.querySelector(
+        ".gift"
+    );
+
+
+    /* Open gift slowly */
+
+    gift.classList.add(
+        "open"
+    );
+
+
+    /* Wait until animation finishes */
+
+    setTimeout(() => {
+
+        document.getElementById(
+            "welcome"
+        ).style.display =
+        "none";
+
+
+        document.getElementById(
+            "giftMessage"
+        ).style.display =
+        "block";
+
+
+        createExtraHearts();
+
+
+    }, 1800);
+
+}
+
+
+/* =========================
+   SHOW MESSAGE
+========================= */
+
+function showMessage() {
+
+    document.getElementById(
+        "giftMessage"
+    ).style.display =
+    "none";
+
+
+    document.getElementById(
+        "messageSection"
+    ).style.display =
+    "block";
+
+
+    typeMessage();
+
+}
+
+
+/* =========================
+   TYPING EFFECT
+========================= */
+
+function typeMessage() {
+
+    /* IMPORTANT:
+       The message starts and ends
+       with a backtick (`).
+    */
+
+    const message = `
+
+Dear Bestie, 💖
+
+Some people come into our lives
+and make everything a little brighter. ✨
+
+Thank you for all the laughs,
+the crazy moments,
+the unforgettable memories,
+and for always being an amazing friend. 🥹💕
+
+I am truly grateful for our friendship
+and I don't want to miss you in my life maaa.
+
+No matter where life takes us,
+I hope we always stay connected
+and continue making beautiful memories. 🫶
+
+Happy Friendship Day Cutie Pie! 🥰💖
+
+`;
+
+
+    const text =
+    document.getElementById(
+        "typingText"
+    );
+
+
+    text.innerHTML =
+    "";
+
+
+    let i = 0;
+
+
+    function type() {
+
+        if(i < message.length) {
+
+            text.innerHTML +=
+            message.charAt(i);
+
+
+            i++;
+
+
+            setTimeout(
+                type,
+                35
+            );
+
+        }
+
+    }
+
+
+    type();
+
+}
+
+
+/* =========================
+   SHOW MEMORIES
+========================= */
+
+function showMemories() {
+
+    document.getElementById(
+        "messageSection"
+    ).style.display =
+    "none";
+
+
+    document.getElementById(
+        "memories"
+    ).style.display =
+    "block";
+
+}
+
+
+/* =========================
+   FINAL SURPRISE
+========================= */
+
+function showSurprise() {
+
+    document.getElementById(
+        "memories"
+    ).style.display =
+    "none";
+
+
+    document.getElementById(
+        "surprise"
+    ).style.display =
+    "block";
+
+
+    createExtraHearts();
+
+}
+
+
+/* =========================
+   EXTRA HEARTS
+========================= */
+
+function createExtraHearts() {
+
+    for(
+        let i = 0;
+        i < 30;
+        i++
+    ) {
+
+        setTimeout(
+
+            createFloatingHeart,
+
+            i * 100
+
+        );
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>
+```
